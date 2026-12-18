@@ -29,7 +29,7 @@ if [ ! -d "$ROOT/bluev3_onnx/onnx" ]; then
   "$ROOT/venv/bin/hf" download notmax123/BlueV3-onnx \
     --include "onnx/*" --include "voices/*" --include "frontend/polyg2p*" \
     --local-dir "$ROOT/bluev3_onnx" >/dev/null
-  eval "$PIP --no-deps $ROOT/bluev3_onnx/frontend/polyg2p-*.whl"
+  eval "$PIP --no-deps $ROOT/bluev3_onnx/frontend/polyg2p-*manylinux*x86_64.whl"
   rm -rf "$ROOT/bluev3_onnx/.cache" "$ROOT/bluev3_onnx/frontend/"*.whl
 fi
 
