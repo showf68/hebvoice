@@ -9,7 +9,7 @@ if [ -f /etc/environment ]; then set -a; . /etc/environment; set +a; fi
 HEBVOICE_FOREGROUND="$_fg"
 
 export HEBVOICE_ROOT="${HEBVOICE_ROOT:-/opt/hebvoice}"
-export HEBVOICE_NIKUD_PATH="${HEBVOICE_NIKUD_PATH:-$HEBVOICE_ROOT/models/hebnikud-v8-fp16.onnx}"
+export HEBVOICE_NIKUD_PATH="${HEBVOICE_NIKUD_PATH:-$HEBVOICE_ROOT/models/hebnikud-v9-fp16.onnx}"
 export HEBVOICE_VOICE="${HEBVOICE_VOICE:-jonathan_pro_dp}"
 export HEBVOICE_STEPS="${HEBVOICE_STEPS:-16}"
 export HEBVOICE_CFG_SCALE="${HEBVOICE_CFG_SCALE:-3.5}"

@@ -1,10 +1,10 @@
 <div dir="rtl">
 
-# HebVoice + HebNikud v8 — הקראת עברית וניקוד אוטומטי על כרטיס מסך משלכם
+# HebVoice + HebNikud v9 — הקראת עברית וניקוד אוטומטי על כרטיס מסך משלכם
 
 שרת הקראת עברית (TTS) וניקוד/פונמות (G2P) בקוד פתוח, מוכן לייצור:
 - **מנוע דיבור**: BlueV3 (רישיון MIT) עם הגדרות איכות משופרות (`16` צעדים, `cfg=3.5`, `pace=0.15`, אקולייזר בהירות, נירמול עוצמה).
-- **מודל ניקוד מובנה**: [`showf/hebnikud-v8`](https://huggingface.co/showf/hebnikud-v8) (Apache-2.0, ללא שום נתוני לקוחות) — מנצח את `RenikudPlus` בכל 4 המבחנים הרשמיים (`MILIM 71.8%`, `gt.tsv WER 10.05% / 31.2% מושלם`, שיפור חד בתורה/הלכה/הומוגרפים).
+- **מודל ניקוד מובנה**: [`showf/hebnikud-v9`](https://huggingface.co/showf/hebnikud-v9) (Apache-2.0, ללא שום נתוני לקוחות) — מנצח את `RenikudPlus` בכל 4 המבחנים הרשמיים (`MILIM 73.1%`, `gt.tsv WER 10.05% / 31.2% מושלם`, שיפור חד בתורה/הלכה/הומוגרפים).
 - **12 קולות מקוריים ברישיון MIT** (כולל **Jonathan Pro**), ללא שום שכפול של אדם אמיתי.
 - **מהירות**: ~110 מילישניות למשפט על GPU (~פי 40 מזמן אמת), תמיכה ב-**WAV 44.1kHz** וב-**FLAC 8kHz** לטלפוניה (~46 KB למשפט).
 
@@ -41,7 +41,7 @@ curl -s http://localhost:8000/health
 # רשימת כל הקולות הזמינים
 curl -s http://localhost:8000/voices
 
-# קבלת פונמות מדויקות בלבד (HebNikud v8)
+# קבלת פונמות מדויקות בלבד (HebNikud v9)
 curl -s -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"text":"הלכתי לספר וקראתי ספר חדש ומרתק בזמן שחיכיתי."}' \
@@ -62,8 +62,8 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 
 <div dir="rtl">
 
-## 4. שימוש ישיר ב-HebNikud v8 בפייתון (החלפה ישירה של RenikudPlus)
-המודל [`showf/hebnikud-v8`](https://huggingface.co/showf/hebnikud-v8) תואם 100% לממשק של `renikud_onnx.py` (כולל `speaker` / `target_speaker`) וזמין ב-**FP16** (612MB ל-GPU) וב-**INT8** (310MB ל-CPU):
+## 4. שימוש ישיר ב-HebNikud v9 בפייתון (החלפה ישירה של RenikudPlus)
+המודל [`showf/hebnikud-v9`](https://huggingface.co/showf/hebnikud-v9) תואם 100% לממשק של `renikud_onnx.py` (כולל `speaker` / `target_speaker`) וזמין ב-**FP16** (612MB ל-GPU) וב-**INT8** (310MB ל-CPU):
 
 </div>
 
@@ -71,7 +71,7 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 from huggingface_hub import hf_hub_download
 from renikud_onnx import G2P
 
-model_path = hf_hub_download("showf/hebnikud-v8", "hebnikud-v8-fp16.onnx")
+model_path = hf_hub_download("showf/hebnikud-v9", "hebnikud-v9-fp16.onnx")
 g2p = G2P(model_path)
 print(g2p.phonemize("הלכתי לספר וקראתי ספר חדש ומרתק."))
 ```
@@ -79,7 +79,7 @@ print(g2p.phonemize("הלכתי לספר וקראתי ספר חדש ומרתק."
 <div dir="rtl">
 
 ## 5. קישורים נוספים
-- [פורטל מודלי ה-AI הפתוחים לעברית (STT · TTS · Nikud)](https://showf68.github.io/hebstt/)
+- [פורטל מודלי ה-AI הפתוחים לעברית (STT · TTS · Nikud)](https://showf68.github.io/)
 - [המדריך לסוכן בינה מלאכותית (`PROMPT_AGENT.md`)](PROMPT_AGENT.md)
 - [מדידות ומבחנים מלאים (`BENCHMARKS.md`)](BENCHMARKS.md)
 

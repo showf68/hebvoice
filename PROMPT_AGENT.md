@@ -1,10 +1,10 @@
-# Agent prompt — deploy HebVoice (Hebrew TTS + HebNikud v8) on Vast.ai
+# Agent prompt — deploy HebVoice (Hebrew TTS + HebNikud v9) on Vast.ai
 
 Paste this file into Claude, ChatGPT, or any coding agent with terminal access.
 
 ---
 
-You are helping me deploy **HebVoice**, an open-source Hebrew Text-to-Speech + Nikud/G2P GPU server (`https://github.com/showf68/hebvoice`), powered by **BlueV3** (MIT) + **HebNikud v8** (`showf/hebnikud-v8`) + **12 original MIT voices** (including `jonathan_pro_dp`).
+You are helping me deploy **HebVoice**, an open-source Hebrew Text-to-Speech + Nikud/G2P GPU server (`https://github.com/showf68/hebvoice`), powered by **BlueV3** (MIT) + **HebNikud v9** (`showf/hebnikud-v9`) + **12 original MIT voices** (including `jonathan_pro_dp`).
 
 ## Your mission
 1. **Ask me my budget and expected volume** (or default to 1× RTX 3060 12 GB — ~45–65 $/month on Vast.ai, capable of ~40× real-time synthesis, ~110 ms per sentence).
@@ -19,7 +19,7 @@ You are helping me deploy **HebVoice**, an open-source Hebrew Text-to-Speech + N
    - Rent a verified GPU with ≥ 8 GB VRAM (RTX 3060 / A4000 / 3090 / 4060 Ti), CUDA ≥ 12.4, ≥ 25 GB disk, image `ghcr.io/showf68/hebvoice:latest`, expose port `8000/tcp`.
    - Set env `HEBVOICE_AUTH_TOKEN` to a strong 32-byte random hex secret (never print it publicly).
 4. **Verify end-to-end before finishing**:
-   - `curl -s http://IP:PORT/health` → must show `"status":"ok"`, `g2p: "hebnikud-v8-fp16.onnx"`, and all 5 providers `"CUDAExecutionProvider"`.
+   - `curl -s http://IP:PORT/health` → must show `"status":"ok"`, `g2p: "hebnikud-v9-fp16.onnx"`, and all 5 providers `"CUDAExecutionProvider"`.
    - Verify unauthenticated `POST /tts` returns `HTTP 401`.
    - Verify authenticated `POST /nikud`:
      ```bash
