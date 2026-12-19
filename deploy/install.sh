@@ -1,11 +1,11 @@
 #!/bin/bash
-# Install HebVoice runtime (BlueTTS V3.0.1 + onnxruntime-gpu + BlueV3-onnx bundle + HebNikud v9 + 12 MIT voices).
+# Install HebVoice runtime (BlueTTS V3.0.1 + onnxruntime-gpu + BlueV3-onnx bundle + KolAI-Nikud + 12 MIT voices).
 set -euo pipefail
 
 SRC="$(cd "$(dirname "$0")/.." && pwd)"
 ROOT="${HEBVOICE_ROOT:-/opt/hebvoice}"
-NIKUD_REPO="${HEBVOICE_NIKUD_REPO:-showf/hebnikud-v9}"
-NIKUD_FILE="${HEBVOICE_NIKUD_FILE:-hebnikud-v9-fp16.onnx}"
+NIKUD_REPO="${HEBVOICE_NIKUD_REPO:-kolai-he/KolAI-Nikud}"
+NIKUD_FILE="${HEBVOICE_NIKUD_FILE:-kolai-nikud-v10c-fp16.onnx}"
 mkdir -p "$ROOT/voices" "$ROOT/models"
 
 # 1. Venv + BlueTTS V3.0.1 (MIT) + FastAPI/uvicorn + onnxruntime-gpu
@@ -33,7 +33,7 @@ if [ ! -d "$ROOT/bluev3_onnx/onnx" ]; then
   rm -rf "$ROOT/bluev3_onnx/.cache" "$ROOT/bluev3_onnx/frontend/"*.whl
 fi
 
-# 3. HebNikud v9 ONNX FP16 model from Hugging Face
+# 3. KolAI-Nikud ONNX FP16 model from Hugging Face
 if [ ! -s "$ROOT/models/$NIKUD_FILE" ]; then
   "$ROOT/venv/bin/hf" download "$NIKUD_REPO" "$NIKUD_FILE" --local-dir "$ROOT/models" >/dev/null
   rm -rf "$ROOT/models/.cache"

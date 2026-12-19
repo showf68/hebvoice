@@ -1,22 +1,22 @@
 <p align="center">
-  <img src="assets/banner.jpg" alt="HebVoice + HebNikud v9 — Hebrew TTS & Nikud on your own GPU" width="100%">
+  <img src="assets/banner.jpg" alt="HebVoice + KolAI-Nikud — Hebrew TTS & Nikud on your own GPU" width="100%">
 </p>
 
 <h3 align="center">Open-source Hebrew TTS + Nikud/G2P server on your own GPU</h3>
 
 <p align="center">
-Powered by <b>BlueV3</b> (MIT) + <b>HebNikud v9</b> (Apache-2.0, #1 on MILIM &amp; gt.tsv) + <b>12 original MIT voices</b> (including <b>Jonathan Pro</b>).<br>
+Powered by <b>BlueV3</b> (MIT) + <b>KolAI-Nikud</b> (Apache-2.0, 73.1% on MILIM-Bench, best telephony-style accuracy of the open models we measured) + <b>12 original MIT voices</b> (including <b>Jonathan Pro</b>).<br>
 ~40× real-time on GPU (~110 ms/sentence), WAV 44.1 kHz &amp; lossless FLAC 8 kHz for telephony, plus standalone <code>/nikud</code> API.
 </p>
 
 <p align="center">
   <a href="https://colab.research.google.com/github/showf68/hebvoice/blob/main/colab/HebVoice_demo.ipynb"><img alt="Try it free in Google Colab" src="https://img.shields.io/badge/Try_it_free-Colab-8a6a24?style=for-the-badge&logo=googlecolab&logoColor=white&labelColor=0b1f3a"></a>
   <a href="README.he.md"><img alt="Full guide in Hebrew" src="https://img.shields.io/badge/Guide-Hebrew-8a6a24?style=for-the-badge&labelColor=0b1f3a"></a>
-  <a href="https://huggingface.co/showf/hebnikud-v9"><img alt="HebNikud v9 on Hugging Face" src="https://img.shields.io/badge/HebNikud_v8-HuggingFace-8a6a24?style=for-the-badge&labelColor=0b1f3a"></a>
+  <a href="https://huggingface.co/kolai-he/KolAI-Nikud"><img alt="KolAI-Nikud on Hugging Face" src="https://img.shields.io/badge/KolAI--Nikud-HuggingFace-8a6a24?style=for-the-badge&labelColor=0b1f3a"></a>
 </p>
 
 <p align="center">
-  <a href="https://huggingface.co/showf/hebnikud-v9">HebNikud v9</a> ·
+  <a href="https://huggingface.co/kolai-he/KolAI-Nikud">KolAI-Nikud</a> ·
   <a href="https://huggingface.co/showf/hebvoice">12 MIT Voices</a> ·
   <a href="BENCHMARKS.md">Benchmarks</a> ·
   <a href="https://showf68.github.io/">Hebrew AI Models Portal</a> ·
@@ -31,7 +31,7 @@ Powered by <b>BlueV3</b> (MIT) + <b>HebNikud v9</b> (Apache-2.0, #1 on MILIM &am
 | **Read it in Hebrew**, step by step | [מדריך מלא בעברית](README.he.md) |
 | **Try it free right now** (type Hebrew, hear all 12+ voices) | [Free Colab demo](https://colab.research.google.com/github/showf68/hebvoice/blob/main/colab/HebVoice_demo.ipynb) → *Runtime → Run all* (free, ~2 min) |
 | **Run it on my own GPU** (NVIDIA ≥ 8 GB VRAM) | One `docker run` command below (~3 min) |
-| **Use only HebNikud v9 (Nikud/G2P)** in Python | `hf download showf/hebnikud-v9` — drop-in replacement for `RenikudPlus` (FP16 & INT8) |
+| **Use only KolAI-Nikud (Nikud/G2P)** in Python | `hf download kolai-he/KolAI-Nikud` — drop-in replacement for `RenikudPlus` (FP16 & INT8) |
 | **Let an AI agent deploy it for me** | Paste [PROMPT_AGENT.md](PROMPT_AGENT.md) into Claude or ChatGPT |
 
 ## Quick start (Docker GPU)
@@ -64,14 +64,17 @@ curl -s -H "Authorization: Bearer $HEBVOICE_AUTH_TOKEN" \
   http://localhost:8000/nikud
 ```
 
-## Benchmarks — HebNikud v9 (0 private client data, Apache-2.0)
+## Benchmarks — KolAI-Nikud v10c (Apache-2.0)
 
-Evaluated on 4 held-out benchmarks with zero training overlap and zero private user data:
+Evaluated on 4 held-out benchmarks (same runtime, same scorer, zero benchmark sentence in training). The model is trained on public Hebrew text **plus private telephony sentences; that data is not released**:
 
-| Model | MILIM-Bench (1,653) ↑ | `gt.tsv` PER ↓ | `gt.tsv` WER ↓ | `gt.tsv` Exact ↑ | Torah / Halakha / IVR WER ↓ | Ear Traps (48) WER ↓ |
-|---|---:|---:|---:|---:|---:|---:|
-| `RenikudPlus` (official ONNX) | 70.9% | 2.14% | 10.20% | 30.0% | 18.16% | 12.92% |
-| **`HebNikud v9` (ours)** | **73.1%** | **2.13%** | **10.05%** | **31.2%** | **12.68%** | **7.43%** |
+| Model | MILIM-Bench (1,653) ↑ | held-out `gt.tsv` PER / WER ↓ | Telephony + halakha holdout (200) WER ↓ | Ear Traps (48) WER ↓ | Critical phrases ↑ |
+|---|---:|---:|---:|---:|---:|
+| `RenikudPlus` (official ONNX) | 71.6% | 2.14 / 10.20% | 18.16% | 12.92% | 3 / 10 |
+| `hebnikud-v9` (previous default) | 73.4% | 2.09 / 9.97% | 12.45% | 7.43% | 10 / 10 |
+| **`KolAI-Nikud` v10c (ours)** | **73.1%** | 2.19 / 10.51% | **9.22%** | **4.42%** | 9 / 10 |
+
+On MILIM-Bench v10c is within 0.3 pt of v9; on telephony-style Hebrew it cuts word errors by about a quarter against v9. The held-out sentence set is slightly worse than v9 (a real trade-off). Full card: [kolai-he/KolAI-Nikud](https://huggingface.co/kolai-he/KolAI-Nikud).
 
 ## 12 Original MIT Voices (Zero Real-Person Cloning)
 
@@ -81,6 +84,6 @@ Default production profile: `voice=jonathan_pro_dp`, `steps=16`, `cfg_scale=3.5`
 
 ## Security & Licenses
 - **Auth required**: `/tts` and `/nikud` require `Authorization: Bearer <HEBVOICE_AUTH_TOKEN>` (HTTP 401 without it). Terminate TLS in front of port 8000 for public internet exposure.
-- **Licenses**: HebVoice server & 12 custom voices: **MIT** (`LICENSE`). BlueV3 runtime: **MIT**. `HebNikud v9` weights (`showf/hebnikud-v9`): **Apache-2.0** (fine-tuned from `notmax123/RenikudPlus` Apache-2.0).
+- **Licenses**: HebVoice server & 12 custom voices: **MIT** (`LICENSE`). BlueV3 runtime: **MIT**. `KolAI-Nikud` weights (`kolai-he/KolAI-Nikud`): **Apache-2.0** (fine-tuned from `notmax123/RenikudPlus` Apache-2.0).
 
 *Disclosure: Vast.ai links in our guides may include a referral code (`ref_id=622795`) at no extra cost to you.*

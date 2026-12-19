@@ -1,10 +1,10 @@
 <div dir="rtl">
 
-# HebVoice + HebNikud v9 — הקראת עברית וניקוד אוטומטי על כרטיס מסך משלכם
+# HebVoice + KolAI-Nikud — הקראת עברית וניקוד אוטומטי על כרטיס מסך משלכם
 
 שרת הקראת עברית (TTS) וניקוד/פונמות (G2P) בקוד פתוח, מוכן לייצור:
 - **מנוע דיבור**: BlueV3 (רישיון MIT) עם הגדרות איכות משופרות (`16` צעדים, `cfg=3.5`, `pace=0.15`, אקולייזר בהירות, נירמול עוצמה).
-- **מודל ניקוד מובנה**: [`showf/hebnikud-v9`](https://huggingface.co/showf/hebnikud-v9) (Apache-2.0, ללא שום נתוני לקוחות) — מנצח את `RenikudPlus` בכל 4 המבחנים הרשמיים (`MILIM 73.1%`, `gt.tsv WER 10.05% / 31.2% מושלם`, שיפור חד בתורה/הלכה/הומוגרפים).
+- **מודל ניקוד מובנה**: [`kolai-he/KolAI-Nikud`](https://huggingface.co/kolai-he/KolAI-Nikud) (Apache-2.0) — אומן על טקסט עברי ציבורי **וגם על משפטי טלפוניה פרטיים (הנתונים אינם מפורסמים)**; מנצח את `RenikudPlus` ב-MILIM (`73.1%`) ומוריד בכ-רבע את שגיאות המילים של v9 בעברית של מערכות טלפוניה (`9.22%` מול `12.45%`), עם פשרה קטנה בסט המשפטים המוחזק (`gt.tsv WER 10.51%` מול `9.97%`).
 - **12 קולות מקוריים ברישיון MIT** (כולל **Jonathan Pro**), ללא שום שכפול של אדם אמיתי.
 - **מהירות**: ~110 מילישניות למשפט על GPU (~פי 40 מזמן אמת), תמיכה ב-**WAV 44.1kHz** וב-**FLAC 8kHz** לטלפוניה (~46 KB למשפט).
 
@@ -41,7 +41,7 @@ curl -s http://localhost:8000/health
 # רשימת כל הקולות הזמינים
 curl -s http://localhost:8000/voices
 
-# קבלת פונמות מדויקות בלבד (HebNikud v9)
+# קבלת פונמות מדויקות בלבד (KolAI-Nikud)
 curl -s -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"text":"הלכתי לספר וקראתי ספר חדש ומרתק בזמן שחיכיתי."}' \
@@ -62,8 +62,8 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 
 <div dir="rtl">
 
-## 4. שימוש ישיר ב-HebNikud v9 בפייתון (החלפה ישירה של RenikudPlus)
-המודל [`showf/hebnikud-v9`](https://huggingface.co/showf/hebnikud-v9) תואם 100% לממשק של `renikud_onnx.py` (כולל `speaker` / `target_speaker`) וזמין ב-**FP16** (612MB ל-GPU) וב-**INT8** (310MB ל-CPU):
+## 4. שימוש ישיר ב-KolAI-Nikud בפייתון (החלפה ישירה של RenikudPlus)
+המודל [`kolai-he/KolAI-Nikud`](https://huggingface.co/kolai-he/KolAI-Nikud) תואם 100% לממשק של `renikud_onnx.py` (כולל `speaker` / `target_speaker`) וזמין ב-**FP16** (619MB ל-GPU) וב-**INT8** (312MB ל-CPU):
 
 </div>
 
@@ -71,7 +71,7 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 from huggingface_hub import hf_hub_download
 from renikud_onnx import G2P
 
-model_path = hf_hub_download("showf/hebnikud-v9", "hebnikud-v9-fp16.onnx")
+model_path = hf_hub_download("kolai-he/KolAI-Nikud", "kolai-nikud-v10c-fp16.onnx")
 g2p = G2P(model_path)
 print(g2p.phonemize("הלכתי לספר וקראתי ספר חדש ומרתק."))
 ```
