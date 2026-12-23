@@ -1,12 +1,27 @@
+<h1 align="center">HebVoice: a Hebrew speech server built on BlueTTS</h1>
+
+> [!IMPORTANT]
+> ## The voice you hear is BlueTTS, by Maxim Melichov
+> **HebVoice is not a new speech model. All the speech is produced by [BlueTTS / BlueV3](https://github.com/maxmelichov/BlueTTS), created by [Maxim Melichov](https://github.com/maxmelichov).**
+> The speech model, the built-in voices and the original Hebrew G2P (RenikudPlus) are his work. HebVoice only packages them as a ready-to-run server for Hebrew telephony.
+> It is an independent project, not an official BlueTTS release.
+>
+> **[⭐ Star BlueTTS on GitHub](https://github.com/maxmelichov/BlueTTS)** · **[Try it at bluetts.com](https://bluetts.com)** · **[BlueV3 model on Hugging Face](https://huggingface.co/notmax123/BlueV3-onnx)**
+
+| Part | Who made it |
+|---|---|
+| Speech model (BlueV3) and its runtime | **[BlueTTS](https://github.com/maxmelichov/BlueTTS), Maxim Melichov** (MIT) |
+| Built-in voices that ours are mixed from | **BlueTTS**, from LibriTTS-R speakers (CC BY 4.0) |
+| Hebrew G2P base model (RenikudPlus) | **[Maxim Melichov](https://huggingface.co/notmax123/RenikudPlus)** (Apache-2.0) |
+| KolAI-Nikud | Our fine-tuning of RenikudPlus (Apache-2.0) |
+| HTTP server, Docker image, abbreviations, handling of written niqqud, 8 kHz phone audio, 12 voice mixes | HebVoice (MIT) |
+
 <p align="center">
   <img src="assets/banner.jpg" alt="HebVoice + KolAI-Nikud — Hebrew TTS & Nikud on your own GPU" width="100%">
 </p>
 
-<h3 align="center">Open-source Hebrew TTS + Nikud/G2P server on your own GPU</h3>
-
 <p align="center">
-Powered by <b>BlueV3</b> (MIT) + <b>KolAI-Nikud</b> (Apache-2.0, 73.1% on MILIM-Bench, best telephony-style accuracy of the open models we measured) + <b>12 original MIT voices</b> (including <b>Jonathan Pro</b>).<br>
-~40× real-time on GPU (~110 ms/sentence), WAV 44.1 kHz &amp; lossless FLAC 8 kHz for telephony, plus standalone <code>/nikud</code> API.
+About 40× real-time on GPU (~110 ms per sentence), WAV 44.1 kHz and lossless FLAC 8 kHz for telephony, plus a standalone <code>/nikud</code> API.
 </p>
 
 <p align="center">
@@ -17,7 +32,8 @@ Powered by <b>BlueV3</b> (MIT) + <b>KolAI-Nikud</b> (Apache-2.0, 73.1% on MILIM-
 
 <p align="center">
   <a href="https://huggingface.co/kolai-he/KolAI-Nikud">KolAI-Nikud</a> ·
-  <a href="https://huggingface.co/showf/hebvoice">12 MIT Voices</a> ·
+  <a href="https://github.com/maxmelichov/BlueTTS"><b>BlueTTS (the speech model)</b></a> ·
+  <a href="https://huggingface.co/showf/hebvoice">12 voice mixes</a> ·
   <a href="BENCHMARKS.md">Benchmarks</a> ·
   <a href="https://showf68.github.io/">Hebrew AI Models Portal</a> ·
   <a href="https://github.com/showf68/hebvoice/pkgs/container/hebvoice">Docker image</a> ·
@@ -76,14 +92,17 @@ Evaluated on 4 held-out benchmarks (same runtime, same scorer, zero benchmark se
 
 On MILIM-Bench v10c is within 0.3 pt of v9; on telephony-style Hebrew it cuts word errors by about a quarter against v9. The held-out sentence set is slightly worse than v9 (a real trade-off). Full card: [kolai-he/KolAI-Nikud](https://huggingface.co/kolai-he/KolAI-Nikud).
 
-## 12 Original MIT Voices (Zero Real-Person Cloning)
+## 12 voice mixes made from the BlueTTS voices
 
-All 12 voices in `voices/` (`jonathan_pro_dp`, `jonathan_warm`, `jonathan_radio`, `jonathan_calme`, `daniel_pro`, `david_profond`, `ariel_dynamique`, `michael_narrateur`, `noa_douce`, `maya_studio`, `shira_claire`, `tamar_pro`) are pure mathematical blends of the MIT-licensed BlueV3 style embeddings — **no real human speaker was cloned**, 100% safe for commercial & open-source use.
+The 12 files in `voices/` (`jonathan_pro_dp`, `jonathan_warm`, `jonathan_radio`, `jonathan_calme`, `daniel_pro`, `david_profond`, `ariel_dynamique`, `michael_narrateur`, `noa_douce`, `maya_studio`, `shira_claire`, `tamar_pro`) are **mixes of the built-in BlueV3 voices** (style vectors) made by Maxim Melichov. We did not record or clone anyone to make them. The built-in voices themselves come from speakers of the [LibriTTS-R](https://www.openslr.org/141/) corpus (Koizumi et al., 2023, CC BY 4.0): keep that attribution if you reuse them.
 
 Default production profile: `voice=jonathan_pro_dp`, `steps=16`, `cfg_scale=3.5`, `pace_blend=0.15`, clarity EQ (`-3 dB @ 300 Hz`, `+5 dB @ 2800 Hz`), RMS normalization, and 28-bit SoXR resampling for lossless 8 kHz FLAC telephony output (~46 KB/sentence).
 
-## Security & Licenses
+## Security, credits & licenses
 - **Auth required**: `/tts` and `/nikud` require `Authorization: Bearer <HEBVOICE_AUTH_TOKEN>` (HTTP 401 without it). Terminate TLS in front of port 8000 for public internet exposure.
-- **Licenses**: HebVoice server & 12 custom voices: **MIT** (`LICENSE`). BlueV3 runtime: **MIT**. `KolAI-Nikud` weights (`kolai-he/KolAI-Nikud`): **Apache-2.0** (fine-tuned from `notmax123/RenikudPlus` Apache-2.0).
+- **Speech model and runtime**: [BlueTTS / BlueV3](https://github.com/maxmelichov/BlueTTS) by Maxim Melichov, **MIT**.
+- **Base G2P**: [RenikudPlus](https://huggingface.co/notmax123/RenikudPlus) by Maxim Melichov, **Apache-2.0**. `KolAI-Nikud` is fine-tuned from it, **Apache-2.0**.
+- **Voices**: mixes of BlueV3 voices, themselves from LibriTTS-R speakers, **CC BY 4.0**.
+- **HebVoice server code**: **MIT** (`LICENSE`). Full third-party notices: [NOTICE.md](NOTICE.md).
 
 *Disclosure: Vast.ai links in our guides may include a referral code (`ref_id=622795`) at no extra cost to you.*

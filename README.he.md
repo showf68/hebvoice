@@ -2,10 +2,17 @@
 
 # HebVoice + KolAI-Nikud — הקראת עברית וניקוד אוטומטי על כרטיס מסך משלכם
 
+> [!IMPORTANT]
+> ## הקול שאתם שומעים הוא BlueTTS, של מקסים מליכוב
+> **HebVoice אינו מודל דיבור חדש. כל הדיבור מופק על ידי [BlueTTS / BlueV3](https://github.com/maxmelichov/BlueTTS), שיצר [מקסים מליכוב](https://github.com/maxmelichov).**
+> מודל הדיבור, הקולות המובנים ומודל ההגייה המקורי לעברית (RenikudPlus) הם פרי עבודתו. HebVoice רק אורז אותם כשרת מוכן להפעלה לטלפוניה בעברית. זהו פרויקט עצמאי ולא גרסה רשמית של BlueTTS.
+>
+> **[⭐ תנו כוכב ל-BlueTTS](https://github.com/maxmelichov/BlueTTS)** · **[לנסות באתר bluetts.com](https://bluetts.com)**
+
 שרת הקראת עברית (TTS) וניקוד/פונמות (G2P) בקוד פתוח, מוכן לייצור:
-- **מנוע דיבור**: BlueV3 (רישיון MIT) עם הגדרות איכות משופרות (`16` צעדים, `cfg=3.5`, `pace=0.15`, אקולייזר בהירות, נירמול עוצמה).
-- **מודל ניקוד מובנה**: [`kolai-he/KolAI-Nikud`](https://huggingface.co/kolai-he/KolAI-Nikud) (Apache-2.0) — אומן על טקסט עברי ציבורי **וגם על משפטי טלפוניה פרטיים (הנתונים אינם מפורסמים)**; מנצח את `RenikudPlus` ב-MILIM (`73.1%`) ומוריד בכ-רבע את שגיאות המילים של v9 בעברית של מערכות טלפוניה (`9.22%` מול `12.45%`), עם פשרה קטנה בסט המשפטים המוחזק (`gt.tsv WER 10.51%` מול `9.97%`).
-- **12 קולות מקוריים ברישיון MIT** (כולל **Jonathan Pro**), ללא שום שכפול של אדם אמיתי.
+- **מנוע דיבור**: [BlueV3 של BlueTTS](https://github.com/maxmelichov/BlueTTS), מאת מקסים מליכוב (רישיון MIT), עם הגדרות איכות משופרות (`16` צעדים, `cfg=3.5`, `pace=0.15`, אקולייזר בהירות, נירמול עוצמה).
+- **מודל ניקוד מובנה**: [`kolai-he/KolAI-Nikud`](https://huggingface.co/kolai-he/KolAI-Nikud) (Apache-2.0), כוונון שלנו על בסיס [RenikudPlus](https://huggingface.co/notmax123/RenikudPlus) של מקסים מליכוב — אומן על טקסט עברי ציבורי **וגם על משפטי טלפוניה פרטיים (הנתונים אינם מפורסמים)**; מנצח את `RenikudPlus` ב-MILIM (`73.1%`) ומוריד בכ-רבע את שגיאות המילים של v9 בעברית של מערכות טלפוניה (`9.22%` מול `12.45%`), עם פשרה קטנה בסט המשפטים המוחזק (`gt.tsv WER 10.51%` מול `9.97%`).
+- **12 תמהילי קולות** (כולל **Jonathan Pro**) שנוצרו מהקולות המובנים של BlueV3. הקולות המובנים מבוססים על דוברים ממאגר [LibriTTS-R](https://www.openslr.org/141/) (CC BY 4.0).
 - **מהירות**: ~110 מילישניות למשפט על GPU (~פי 40 מזמן אמת), תמיכה ב-**WAV 44.1kHz** וב-**FLAC 8kHz** לטלפוניה (~46 KB למשפט).
 
 ---
@@ -79,6 +86,8 @@ print(g2p.phonemize("הלכתי לספר וקראתי ספר חדש ומרתק."
 <div dir="rtl">
 
 ## 5. קישורים נוספים
+- **[BlueTTS, מודל הדיבור שעליו הכול בנוי](https://github.com/maxmelichov/BlueTTS)**
+- [קרדיטים ורישיונות (`NOTICE.md`)](NOTICE.md)
 - [פורטל מודלי ה-AI הפתוחים לעברית (STT · TTS · Nikud)](https://showf68.github.io/)
 - [המדריך לסוכן בינה מלאכותית (`PROMPT_AGENT.md`)](PROMPT_AGENT.md)
 - [מדידות ומבחנים מלאים (`BENCHMARKS.md`)](BENCHMARKS.md)
