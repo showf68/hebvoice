@@ -1,5 +1,5 @@
 #!/bin/bash
-# Install HebVoice runtime (BlueTTS V3.0.1 + onnxruntime-gpu + BlueV3-onnx bundle + KolAI-Nikud + 12 MIT voices).
+# Install HebVoice runtime (BlueTTS V3.0.1 + onnxruntime-gpu + BlueV3-onnx bundle + KolAI-Nikud + 12 BlueV3 voice mixes).
 set -euo pipefail
 
 SRC="$(cd "$(dirname "$0")/.." && pwd)"
@@ -39,7 +39,7 @@ if [ ! -s "$ROOT/models/$NIKUD_FILE" ]; then
   rm -rf "$ROOT/models/.cache"
 fi
 
-# 4. Copy server code + 12 original MIT voices + deploy helpers
+# 4. Copy server code + 12 mixes of the BlueV3 voices + deploy helpers
 cp "$SRC/server/hebvoice_server.py" "$SRC/server/nikud_layer.py" "$SRC/server/he_abbrev.py" "$ROOT/"
 cp "$SRC"/voices/*.json "$ROOT/voices/"
 cp "$SRC"/deploy/run_server.sh "$SRC"/deploy/run_forever.sh "$SRC"/deploy/vram_guard.sh "$ROOT/"

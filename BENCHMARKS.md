@@ -23,7 +23,7 @@ All models evaluated with the exact same decoder, normalization, and official `r
   - `kolai-nikud-v10c-fp16.onnx` (~619 MB, CUDA GPU, ~8–11 ms/sentence)
   - `kolai-nikud-v10c-int8.onnx` (~312 MB, lightweight CPU)
 
-## 2. HebVoice TTS (BlueV3 + Jonathan Pro DP + 12 MIT Voices)
+## 2. HebVoice TTS (BlueV3 + Jonathan Pro DP + 12 voice mixes)
 
 | Metric | Measured value |
 |---|---|

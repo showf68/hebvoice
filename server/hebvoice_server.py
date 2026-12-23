@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """HebVoice — Open-source Hebrew TTS + Nikud/G2P GPU server.
 
-Built on BlueV3 (MIT) + KolAI-Nikud (ONNX FP16) + 12 original MIT voices (including Jonathan Pro).
+Built on BlueV3 from BlueTTS by Maxim Melichov (MIT) + KolAI-Nikud (ONNX FP16) + 12 mixes of the BlueV3 voices (including Jonathan Pro).
 Endpoints:
   - GET  /health  -> status, G2P model, CUDA providers, voices, VRAM
   - GET  /voices  -> list of loaded voice names

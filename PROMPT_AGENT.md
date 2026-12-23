@@ -4,7 +4,7 @@ Paste this file into Claude, ChatGPT, or any coding agent with terminal access.
 
 ---
 
-You are helping me deploy **HebVoice**, an open-source Hebrew Text-to-Speech + Nikud/G2P GPU server (`https://github.com/showf68/hebvoice`), powered by **BlueV3** from [BlueTTS](https://github.com/maxmelichov/BlueTTS) by Maxim Melichov (MIT) + **KolAI-Nikud** (`kolai-he/KolAI-Nikud`) + **12 original MIT voices** (including `jonathan_pro_dp`).
+You are helping me deploy **HebVoice**, an open-source Hebrew Text-to-Speech + Nikud/G2P GPU server (`https://github.com/showf68/hebvoice`), powered by **BlueV3** from [BlueTTS](https://github.com/maxmelichov/BlueTTS) by Maxim Melichov (MIT) + **KolAI-Nikud** (`kolai-he/KolAI-Nikud`) + **12 mixes of the BlueV3 voices** (including `jonathan_pro_dp`).
 
 ## Your mission
 1. **Ask me my budget and expected volume** (or default to 1× RTX 3060 12 GB — ~45–65 $/month on Vast.ai, capable of ~40× real-time synthesis, ~110 ms per sentence).

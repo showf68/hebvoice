@@ -1,4 +1,4 @@
-# HebVoice ready-made GPU image: BlueV3 (MIT) + KolAI-Nikud (ONNX FP16) + 12 original MIT voices.
+# HebVoice ready-made GPU image: BlueV3 from BlueTTS by Maxim Melichov (MIT) + KolAI-Nikud (ONNX FP16) + 12 mixes of the BlueV3 voices.
 # Built for one-click Vast.ai deployment and `docker run --gpus all -p 8000:8000 ghcr.io/showf68/hebvoice`.
 FROM nvidia/cuda:13.0.3-cudnn-runtime-ubuntu24.04
 
